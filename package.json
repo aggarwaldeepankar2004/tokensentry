@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongodb": "^8.0.0"
+  },
+  "description": "LLM token-cost middleware: prompt compression, semantic cache, model routing, cost/latency dashboard",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "src/server.js",
+  "name": "tokensentry",
+  "scripts": {
+    "eval": "node scripts/eval.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "setup:mongo": "node scripts/setup-mongo.js"
+  },
+  "version": "0.1.0"
+}
