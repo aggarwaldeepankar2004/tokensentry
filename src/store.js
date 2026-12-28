@@ -8,6 +8,7 @@
 //    project runs with zero setup for demos/tests.
 // The pipeline only sees cacheLookup/cacheAdd/addLog, so swapping backends
 // changes nothing upstream.
+require('./env');
 const fs = require('fs');
 const path = require('path');
 
@@ -41,6 +42,26 @@ function mongoDb() {
   return mongoDbPromise;
 }
 const usingMongo = () => Boolean(process.env.MONGODB_URI);
+const requireAtlas = () => process.env.TOKENSENTRY_REQUIRE_ATLAS === '1';
+// Counters so an eval can prove which backend actually served cache lookups.
+const cacheStats = { vectorSearchCalls: 0, vectorSearchHits: 0, linearFallbacks: 0, jsonLookups: 0 };
+
+async function verifyBackend() {
+  if (!usingMongo()) {
+    if (requireAtlas()) throw new Error('MONGODB_URI is not set but Atlas is required (--require-atlas). Refusing JSON fallback.');
+    return { backend: 'json', vectorIndex: null };
+  }
+  const db = await mongoDb(); // throws loudly on bad URI / auth / network
+  await db.command({ ping: 1 });
+  const indexes = await db.collection('cache').listSearchIndexes().toArray().catch((e) => {
+    throw new Error(`Atlas connected but cannot list search indexes: ${e.message}`);
+  });
+  const idx = indexes.find((i) => i.name === VECTOR_INDEX);
+  if (!idx) throw new Error(`Atlas vector index "${VECTOR_INDEX}" not found. Run: npm run setup:mongo (then wait ~1 min).`);
+  const status = idx.status || (idx.queryable ? 'READY' : 'unknown');
+  if (idx.queryable === false) throw new Error(`Atlas vector index "${VECTOR_INDEX}" exists but is not queryable yet (status: ${status}). Wait ~1 minute and retry.`);
+  return { backend: 'mongodb-atlas', database: db.databaseName, vectorIndex: VECTOR_INDEX, indexStatus: status };
+}
 
 async function ensureVectorIndex(dimensions) {
   const db = await mongoDb();
@@ -58,6 +79,8 @@ async function ensureVectorIndex(dimensions) {
 async function cacheLookup(embedding, threshold) {
   const db = await mongoDb();
   if (!db) {
+    if (requireAtlas()) throw new Error('Atlas required but MONGODB_URI unset: refusing JSON cache fallback.');
+    cacheStats.jsonLookups += 1;
     let best = null;
     for (const entry of state.cache) {
       const sim = cosine(embedding, entry.embedding);
@@ -66,6 +89,7 @@ async function cacheLookup(embedding, threshold) {
     return best && best.similarity >= threshold ? best : null;
   }
   try {
+    cacheStats.vectorSearchCalls += 1;
     const [hit] = await db.collection('cache').aggregate([
       { $vectorSearch: { index: VECTOR_INDEX, path: 'embedding', queryVector: Array.from(embedding), numCandidates: 50, limit: 1 } },
       { $project: { question: 1, answer: 1, modelUsed: 1, hitCount: 1, createdAt: 1, score: { $meta: 'vectorSearchScore' } } },
@@ -73,8 +97,11 @@ async function cacheLookup(embedding, threshold) {
     // Atlas cosine score is normalised to (1+cos)/2, so convert back.
     if (!hit) return null;
     const similarity = hit.score * 2 - 1;
+    if (similarity >= threshold) cacheStats.vectorSearchHits += 1;
     return similarity >= threshold ? { entry: hit, similarity } : null;
   } catch (err) {
+    if (requireAtlas()) throw new Error(`Atlas $vectorSearch (index ${VECTOR_INDEX}) failed, refusing silent linear fallback: ${err.message}`);
+    cacheStats.linearFallbacks += 1;
     const entries = await db.collection('cache').find({}).toArray();
     let best = null;
     for (const entry of entries) {
@@ -144,7 +171,7 @@ async function setBudget(budgetUsd) {
 }
 
 module.exports = {
-  state, save, cosine, usingMongo, ensureVectorIndex,
+  state, save, cosine, usingMongo, ensureVectorIndex, verifyBackend, cacheStats, VECTOR_INDEX,
   cacheLookup, cacheAdd, cacheHit, clearCache,
   addLog, getLogs, addEvalRun, getEvalRuns, getBudget, setBudget,
 };
