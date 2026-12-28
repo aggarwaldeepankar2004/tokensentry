@@ -19,7 +19,9 @@ provider and cache path.
 
 ```bash
 npm install
-GEMINI_API_KEY=... GROQ_API_KEY=... npm start   # http://localhost:3000
+cp .env.example .env   # fill GEMINI_API_KEY, GROQ_API_KEY, optional MONGODB_URI
+npm run setup:mongo    # one-time: create Atlas vector index (if using Mongo)
+npm start              # dashboard on http://localhost:3000
 npm test                                        # unit tests (mocked providers)
 npm run eval                                    # 50-question eval → EVAL_REPORT.md
 ```
