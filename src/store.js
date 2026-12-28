@@ -66,6 +66,8 @@ async function verifyBackend() {
 async function ensureVectorIndex(dimensions) {
   const db = await mongoDb();
   if (!db) return { backend: 'json' };
+  // Atlas search indexes need the collection to exist first (fresh cluster).
+  await db.createCollection('cache').catch((e) => { if (e.codeName !== 'NamespaceExists') throw e; });
   const existing = await db.collection('cache').listSearchIndexes().toArray().catch(() => []);
   if (existing.some((i) => i.name === VECTOR_INDEX)) return { backend: 'mongodb', index: VECTOR_INDEX, existed: true };
   await db.collection('cache').createSearchIndex({
