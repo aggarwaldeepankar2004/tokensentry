@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "q001",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the capital of France?",
+    "keywords": [
+      "paris"
+    ]
+  },
+  {
+    "id": "q002",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the chemical symbol for gold?",
+    "keywords": [
+      "au"
+    ]
+  },
+  {
+    "id": "q003",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "How many days are in a leap year?",
+    "keywords": [
+      "366"
+    ]
+  },
+  {
+    "id": "q004",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "Who wrote Romeo and Juliet?",
+    "keywords": [
+      "shakespeare"
+    ]
+  },
+  {
+    "id": "q005",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is 15 percent of 200?",
+    "keywords": [
+      "30"
+    ]
+  },
+  {
+    "id": "q006",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What planet is known as the Red Planet?",
+    "keywords": [
+      "mars"
+    ]
+  },
+  {
+    "id": "q007",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the largest ocean on Earth?",
+    "keywords": [
+      "pacific"
+    ]
+  },
+  {
+    "id": "q008",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "How many sides does a hexagon have?",
+    "keywords": [
+      "6",
+      "six"
+    ]
+  },
+  {
+    "id": "q009",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What gas do plants absorb from the air?",
+    "keywords": [
+      "carbon dioxide",
+      "co2"
+    ]
+  },
+  {
+    "id": "q010",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the currency of Japan?",
+    "keywords": [
+      "yen"
+    ]
+  },
+  {
+    "id": "q011",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "At what temperature does water boil at sea level in Celsius?",
+    "keywords": [
+      "100"
+    ]
+  },
+  {
+    "id": "q012",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "Who painted the Mona Lisa?",
+    "keywords": [
+      "da vinci",
+      "leonardo"
+    ]
+  },
+  {
+    "id": "q013",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the square root of 144?",
+    "keywords": [
+      "12"
+    ]
+  },
+  {
+    "id": "q014",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "How many minutes are in 2.5 hours?",
+    "keywords": [
+      "150"
+    ]
+  },
+  {
+    "id": "q015",
+    "cat": "simple",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the main language of Brazil?",
+    "keywords": [
+      "portuguese"
+    ]
+  },
+  {
+    "id": "q016",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain why database indexing speeds up reads but slows down writes, with a trade-off example.",
+    "keywords": [
+      "index",
+      "write",
+      "read"
+    ]
+  },
+  {
+    "id": "q017",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Compare REST and GraphQL for a mobile app backend and explain when each is better.",
+    "keywords": [
+      "rest",
+      "graphql",
+      "over-fetch"
+    ]
+  },
+  {
+    "id": "q018",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain how JWT authentication works and why token expiry matters for security.",
+    "keywords": [
+      "jwt",
+      "expiry",
+      "signature"
+    ]
+  },
+  {
+    "id": "q019",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Design a rate limiter for an API and explain the algorithm you chose.",
+    "keywords": [
+      "rate",
+      "window",
+      "limit"
+    ]
+  },
+  {
+    "id": "q020",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Why does caching improve latency, and what problems can stale cache data cause? Explain.",
+    "keywords": [
+      "cache",
+      "stale",
+      "latency"
+    ]
+  },
+  {
+    "id": "q021",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain the difference between SQL and NoSQL databases with examples of when to use each.",
+    "keywords": [
+      "sql",
+      "nosql",
+      "schema"
+    ]
+  },
+  {
+    "id": "q022",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "How does HTTPS keep data secure? Explain certificates and encryption briefly.",
+    "keywords": [
+      "certificate",
+      "encrypt",
+      "tls"
+    ]
+  },
+  {
+    "id": "q023",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain event loop in Node.js and why blocking it hurts performance.",
+    "keywords": [
+      "event loop",
+      "blocking",
+      "async"
+    ]
+  },
+  {
+    "id": "q024",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Compare monolith and microservices architecture trade-offs for a small startup.",
+    "keywords": [
+      "monolith",
+      "microservice",
+      "complexity"
+    ]
+  },
+  {
+    "id": "q025",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain what a race condition is and how to prevent it in a web application.",
+    "keywords": [
+      "race condition",
+      "lock",
+      "atomic"
+    ]
+  },
+  {
+    "id": "q026",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Why is prompt caching useful for LLM applications? Explain cost and latency effects.",
+    "keywords": [
+      "cache",
+      "cost",
+      "latency"
+    ]
+  },
+  {
+    "id": "q027",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain embeddings and cosine similarity in semantic search.",
+    "keywords": [
+      "embedding",
+      "cosine",
+      "similarity"
+    ]
+  },
+  {
+    "id": "q028",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Design a URL shortener and explain how redirects and storage work.",
+    "keywords": [
+      "redirect",
+      "hash",
+      "database"
+    ]
+  },
+  {
+    "id": "q029",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Explain horizontal vs vertical scaling with trade-offs.",
+    "keywords": [
+      "horizontal",
+      "vertical",
+      "scale"
+    ]
+  },
+  {
+    "id": "q030",
+    "cat": "complex",
+    "domain": "general",
+    "source": "original50",
+    "q": "Why do we use message queues in backend systems? Explain with an example.",
+    "keywords": [
+      "queue",
+      "async",
+      "decouple"
+    ]
+  },
+  {
+    "id": "q031",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Please note that I would like you to kindly answer this question. Please note that I would like you to kindly answer this question. In order to help me, please explain in simple words: what is photosynthesis? Please note that I would like you to kindly answer this question.",
+    "keywords": [
+      "sunlight",
+      "plants",
+      "energy"
+    ]
+  },
+  {
+    "id": "q032",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Could you please, in order to help a beginner, please explain what an API is. Could you please, in order to help a beginner, please explain what an API is. Please note that the answer should be short.",
+    "keywords": [
+      "api",
+      "interface",
+      "request"
+    ]
+  },
+  {
+    "id": "q033",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Please note that I am preparing for an interview. Please note that I am preparing for an interview. I would like you to explain the difference between let, const and var in JavaScript, in order to prepare well.",
+    "keywords": [
+      "let",
+      "const",
+      "var",
+      "scope"
+    ]
+  },
+  {
+    "id": "q034",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Kindly please note that this is for a school assignment. Kindly please note that this is for a school assignment. Explain why the sky is blue, in order to complete my homework.",
+    "keywords": [
+      "scatter",
+      "blue",
+      "light"
+    ]
+  },
+  {
+    "id": "q035",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Please please please explain what machine learning is in simple words. Please please please explain what machine learning is in simple words. It is important to note that I am a beginner.",
+    "keywords": [
+      "data",
+      "learn",
+      "pattern"
+    ]
+  },
+  {
+    "id": "q036",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "In order to understand computers better, I would like you to explain what RAM does. In order to understand computers better, I would like you to explain what RAM does.",
+    "keywords": [
+      "memory",
+      "ram",
+      "temporary"
+    ]
+  },
+  {
+    "id": "q037",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Please note that I keep forgetting this. Please note that I keep forgetting this. What is the difference between HTTP and HTTPS? Please explain in order to help me remember.",
+    "keywords": [
+      "https",
+      "encrypt",
+      "secure"
+    ]
+  },
+  {
+    "id": "q038",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Could you please explain what a variable is in programming, in order to teach a child. Could you please explain what a variable is in programming, in order to teach a child.",
+    "keywords": [
+      "variable",
+      "value",
+      "store"
+    ]
+  },
+  {
+    "id": "q039",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "Please note that the exam is tomorrow. Please note that the exam is tomorrow. Explain Newton's first law of motion in simple words, in order to revise quickly.",
+    "keywords": [
+      "motion",
+      "rest",
+      "force"
+    ]
+  },
+  {
+    "id": "q040",
+    "cat": "verbose",
+    "domain": "general",
+    "source": "original50",
+    "q": "I would like you to kindly explain what cloud computing means. I would like you to kindly explain what cloud computing means. Please note that examples will help.",
+    "keywords": [
+      "cloud",
+      "internet",
+      "server"
+    ]
+  },
+  {
+    "id": "q041",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the capital of France?",
+    "keywords": [
+      "paris"
+    ],
+    "repeat_of": "q001"
+  },
+  {
+    "id": "q042",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the chemical symbol for gold?",
+    "keywords": [
+      "au"
+    ],
+    "repeat_of": "q002"
+  },
+  {
+    "id": "q043",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "How many days are in a leap year?",
+    "keywords": [
+      "366"
+    ],
+    "repeat_of": "q003"
+  },
+  {
+    "id": "q044",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "What planet is known as the Red Planet?",
+    "keywords": [
+      "mars"
+    ],
+    "repeat_of": "q006"
+  },
+  {
+    "id": "q045",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "What is the square root of 144?",
+    "keywords": [
+      "12"
+    ],
+    "repeat_of": "q013"
+  },
+  {
+    "id": "q046",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "France's capital city is what?",
+    "keywords": [
+      "paris"
+    ],
+    "repeat_of": "q001"
+  },
+  {
+    "id": "q047",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "Gold's chemical symbol is what?",
+    "keywords": [
+      "au"
+    ],
+    "repeat_of": "q002"
+  },
+  {
+    "id": "q048",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "A leap year has how many days?",
+    "keywords": [
+      "366"
+    ],
+    "repeat_of": "q003"
+  },
+  {
+    "id": "q049",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "Which planet is called the Red Planet?",
+    "keywords": [
+      "mars"
+    ],
+    "repeat_of": "q006"
+  },
+  {
+    "id": "q050",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "original50",
+    "q": "144 ka square root kya hai?",
+    "keywords": [
+      "12"
+    ],
+    "repeat_of": "q013"
+  },
+  {
+    "id": "q051",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "What is the powerhouse of the cell?",
+    "keywords": [
+      "mitochondria"
+    ]
+  },
+  {
+    "id": "q052",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "Who wrote the Indian national anthem?",
+    "keywords": [
+      "tagore",
+      "rabindranath"
+    ]
+  },
+  {
+    "id": "q053",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "What is 25 percent of 80?",
+    "keywords": [
+      "20"
+    ]
+  },
+  {
+    "id": "q054",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "Which gas do humans need to breathe?",
+    "keywords": [
+      "oxygen"
+    ]
+  },
+  {
+    "id": "q055",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "How many continents are there on Earth?",
+    "keywords": [
+      "7",
+      "seven"
+    ]
+  },
+  {
+    "id": "q056",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "What is the boiling point of water in Fahrenheit?",
+    "keywords": [
+      "212"
+    ]
+  },
+  {
+    "id": "q057",
+    "cat": "simple",
+    "domain": "student",
+    "source": "new50",
+    "q": "Who was the first Prime Minister of India?",
+    "keywords": [
+      "nehru"
+    ]
+  },
+  {
+    "id": "q058",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "How many working days are in a standard week?",
+    "keywords": [
+      "5",
+      "five"
+    ]
+  },
+  {
+    "id": "q059",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "What does GST stand for in India?",
+    "keywords": [
+      "goods and services tax"
+    ]
+  },
+  {
+    "id": "q060",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "How many quarters are in a financial year?",
+    "keywords": [
+      "4",
+      "four"
+    ]
+  },
+  {
+    "id": "q061",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "What does HR stand for in a company?",
+    "keywords": [
+      "human resources"
+    ]
+  },
+  {
+    "id": "q062",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "How many minutes are in three hours?",
+    "keywords": [
+      "180"
+    ]
+  },
+  {
+    "id": "q063",
+    "cat": "simple",
+    "domain": "office",
+    "source": "new50",
+    "q": "What currency is used in the United Kingdom?",
+    "keywords": [
+      "pound"
+    ]
+  },
+  {
+    "id": "q064",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "What does HTML stand for?",
+    "keywords": [
+      "hypertext markup language"
+    ]
+  },
+  {
+    "id": "q065",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Which symbol starts a comment in Python?",
+    "keywords": [
+      "#"
+    ]
+  },
+  {
+    "id": "q066",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "What does CSS stand for?",
+    "keywords": [
+      "cascading style sheets"
+    ]
+  },
+  {
+    "id": "q067",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "How many bits are in one byte?",
+    "keywords": [
+      "8",
+      "eight"
+    ]
+  },
+  {
+    "id": "q068",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Which keyword declares a constant in JavaScript?",
+    "keywords": [
+      "const"
+    ]
+  },
+  {
+    "id": "q069",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "What does SQL stand for?",
+    "keywords": [
+      "structured query language"
+    ]
+  },
+  {
+    "id": "q070",
+    "cat": "simple",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Which HTTP status code means not found?",
+    "keywords": [
+      "404"
+    ]
+  },
+  {
+    "id": "q071",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain why the seasons change on Earth and compare summer in the two hemispheres.",
+    "keywords": [
+      "tilt",
+      "axis",
+      "hemisphere"
+    ]
+  },
+  {
+    "id": "q072",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain how vaccines train the immune system and why booster doses are sometimes needed.",
+    "keywords": [
+      "immune",
+      "antibod",
+      "memory"
+    ]
+  },
+  {
+    "id": "q073",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Compare mitosis and meiosis and explain why meiosis matters for genetic diversity.",
+    "keywords": [
+      "mitosis",
+      "meiosis",
+      "diversity"
+    ]
+  },
+  {
+    "id": "q074",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain why demand curves usually slope downward and analyse one exception.",
+    "keywords": [
+      "price",
+      "demand",
+      "substitut"
+    ]
+  },
+  {
+    "id": "q075",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain the water cycle and analyse how deforestation can disturb local rainfall.",
+    "keywords": [
+      "evaporat",
+      "condens",
+      "rainfall"
+    ]
+  },
+  {
+    "id": "q076",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Compare the French Revolution causes with its long-term effects on Europe.",
+    "keywords": [
+      "monarchy",
+      "rights",
+      "europe"
+    ]
+  },
+  {
+    "id": "q077",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain how a convex lens forms an image and why focal length matters.",
+    "keywords": [
+      "lens",
+      "focal",
+      "image"
+    ]
+  },
+  {
+    "id": "q078",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain why antibiotics do not work on viruses and analyse the risk of resistance.",
+    "keywords": [
+      "bacteria",
+      "virus",
+      "resistance"
+    ]
+  },
+  {
+    "id": "q079",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Compare renewable and non-renewable energy sources for a growing city.",
+    "keywords": [
+      "renewable",
+      "solar",
+      "emission"
+    ]
+  },
+  {
+    "id": "q080",
+    "cat": "complex",
+    "domain": "student",
+    "source": "new50",
+    "q": "Explain how compound interest grows savings and analyse the effect of starting early.",
+    "keywords": [
+      "compound",
+      "principal",
+      "time"
+    ]
+  },
+  {
+    "id": "q081",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Explain how to prioritise tasks when every stakeholder says their work is urgent.",
+    "keywords": [
+      "impact",
+      "deadline",
+      "stakeholder"
+    ]
+  },
+  {
+    "id": "q082",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Compare hiring a full-time employee versus a contractor for a six-month project.",
+    "keywords": [
+      "cost",
+      "contractor",
+      "risk"
+    ]
+  },
+  {
+    "id": "q083",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Explain why meeting notes with owners and deadlines improve execution.",
+    "keywords": [
+      "owner",
+      "deadline",
+      "action"
+    ]
+  },
+  {
+    "id": "q084",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Analyse why a product launch can fail even when the product works well.",
+    "keywords": [
+      "market",
+      "customer",
+      "timing"
+    ]
+  },
+  {
+    "id": "q085",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Explain how cash flow differs from profit and why a profitable company can run out of cash.",
+    "keywords": [
+      "cash flow",
+      "profit",
+      "receivable"
+    ]
+  },
+  {
+    "id": "q086",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Compare remote, hybrid and office work trade-offs for a small support team.",
+    "keywords": [
+      "remote",
+      "hybrid",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "q087",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Explain how to give critical feedback without demotivating a teammate.",
+    "keywords": [
+      "specific",
+      "example",
+      "support"
+    ]
+  },
+  {
+    "id": "q088",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Analyse the trade-offs of discounting prices to increase sales volume.",
+    "keywords": [
+      "margin",
+      "volume",
+      "brand"
+    ]
+  },
+  {
+    "id": "q089",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Explain why customer retention is usually cheaper than customer acquisition.",
+    "keywords": [
+      "retention",
+      "acquisition",
+      "loyalty"
+    ]
+  },
+  {
+    "id": "q090",
+    "cat": "complex",
+    "domain": "office",
+    "source": "new50",
+    "q": "Design a simple weekly reporting process for a five-person sales team.",
+    "keywords": [
+      "metric",
+      "weekly",
+      "pipeline"
+    ]
+  },
+  {
+    "id": "q091",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Explain how database transactions keep data consistent and analyse isolation levels.",
+    "keywords": [
+      "transaction",
+      "atomic",
+      "isolation"
+    ]
+  },
+  {
+    "id": "q092",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Compare unit tests and integration tests and explain where each catches bugs.",
+    "keywords": [
+      "unit",
+      "integration",
+      "mock"
+    ]
+  },
+  {
+    "id": "q093",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Explain why hashing passwords with a salt is safer than storing them directly.",
+    "keywords": [
+      "hash",
+      "salt",
+      "password"
+    ]
+  },
+  {
+    "id": "q094",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Design an API pagination scheme and compare offset with cursor pagination.",
+    "keywords": [
+      "cursor",
+      "offset",
+      "page"
+    ]
+  },
+  {
+    "id": "q095",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Explain how a CDN reduces latency and analyse cache invalidation problems.",
+    "keywords": [
+      "cdn",
+      "edge",
+      "invalidation"
+    ]
+  },
+  {
+    "id": "q096",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Compare TCP and UDP and explain when a video call prefers UDP.",
+    "keywords": [
+      "tcp",
+      "udp",
+      "packet"
+    ]
+  },
+  {
+    "id": "q097",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Explain how garbage collection works and why memory leaks still happen.",
+    "keywords": [
+      "garbage",
+      "reference",
+      "leak"
+    ]
+  },
+  {
+    "id": "q098",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Analyse why N plus one queries slow an ORM application and how to fix them.",
+    "keywords": [
+      "query",
+      "eager",
+      "join"
+    ]
+  },
+  {
+    "id": "q099",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Explain how OAuth access tokens differ from refresh tokens in a web app.",
+    "keywords": [
+      "access token",
+      "refresh",
+      "expiry"
+    ]
+  },
+  {
+    "id": "q100",
+    "cat": "complex",
+    "domain": "coding",
+    "source": "new50",
+    "q": "Design a background job system with retries and explain idempotency.",
+    "keywords": [
+      "queue",
+      "retry",
+      "idempot"
+    ]
+  },
+  {
+    "id": "q101",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q001",
+    "q": "France ki rajdhani kya hai?",
+    "keywords": [
+      "paris"
+    ]
+  },
+  {
+    "id": "q102",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q004",
+    "q": "Romeo and Juliet kisne likhi thi?",
+    "keywords": [
+      "shakespeare"
+    ]
+  },
+  {
+    "id": "q103",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q007",
+    "q": "Earth ka sabse bada ocean kaun sa hai?",
+    "keywords": [
+      "pacific"
+    ]
+  },
+  {
+    "id": "q104",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q010",
+    "q": "Japan ki currency kya hai?",
+    "keywords": [
+      "yen"
+    ]
+  },
+  {
+    "id": "q105",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q014",
+    "q": "2.5 hours mein kitne minutes hote hain?",
+    "keywords": [
+      "150"
+    ]
+  },
+  {
+    "id": "q106",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q016",
+    "q": "Explain database indexing trade-off: reads fast, writes slow, kyun?",
+    "keywords": [
+      "index",
+      "write",
+      "read"
+    ]
+  },
+  {
+    "id": "q107",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q018",
+    "q": "JWT authentication aur token expiry security ke liye kyun important hai, explain karo.",
+    "keywords": [
+      "jwt",
+      "expiry",
+      "signature"
+    ]
+  },
+  {
+    "id": "q108",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q022",
+    "q": "HTTPS data ko secure kaise rakhta hai? Certificates explain karo.",
+    "keywords": [
+      "certificate",
+      "encrypt",
+      "tls"
+    ]
+  },
+  {
+    "id": "q109",
+    "cat": "repeat",
+    "domain": "general",
+    "source": "repeat20",
+    "repeat_of": "q027",
+    "q": "Embeddings aur cosine similarity semantic search mein kaise kaam karte hain, explain karo.",
+    "keywords": [
+      "embedding",
+      "cosine",
+      "similarity"
+    ]
+  },
+  {
+    "id": "q110",
+    "cat": "repeat",
+    "domain": "student",
+    "source": "repeat20",
+    "repeat_of": "q051",
+    "q": "Cell ka powerhouse kya hai?",
+    "keywords": [
+      "mitochondria"
+    ]
+  },
+  {
+    "id": "q111",
+    "cat": "repeat",
+    "domain": "student",
+    "source": "repeat20",
+    "repeat_of": "q053",
+    "q": "80 ka 25 percent kitna hota hai?",
+    "keywords": [
+      "20"
+    ]
+  },
+  {
+    "id": "q112",
+    "cat": "repeat",
+    "domain": "office",
+    "source": "repeat20",
+    "repeat_of": "q058",
+    "q": "India mein GST ka full form kya hai?",
+    "keywords": [
+      "goods and services tax"
+    ]
+  },
+  {
+    "id": "q113",
+    "cat": "repeat",
+    "domain": "coding",
+    "source": "repeat20",
+    "repeat_of": "q064",
+    "q": "HTML ka full form kya hai?",
+    "keywords": [
+      "hypertext markup language"
+    ]
+  },
+  {
+    "id": "q114",
+    "cat": "repeat",
+    "domain": "coding",
+    "source": "repeat20",
+    "repeat_of": "q067",
+    "q": "Ek byte mein kitne bits hote hain?",
+    "keywords": [
+      "8",
+      "eight"
+    ]
+  },
+  {
+    "id": "q115",
+    "cat": "repeat",
+    "domain": "coding",
+    "source": "repeat20",
+    "repeat_of": "q070",
+    "q": "Not found wala HTTP status code kaun sa hai?",
+    "keywords": [
+      "404"
+    ]
+  },
+  {
+    "id": "q116",
+    "cat": "repeat",
+    "domain": "student",
+    "source": "repeat20",
+    "repeat_of": "q071",
+    "q": "Explain seasons change kyun hote hain, dono hemispheres compare karke.",
+    "keywords": [
+      "tilt",
+      "axis",
+      "hemisphere"
+    ]
+  },
+  {
+    "id": "q117",
+    "cat": "repeat",
+    "domain": "student",
+    "source": "repeat20",
+    "repeat_of": "q080",
+    "q": "Compound interest savings ko kaise badhata hai, early start analyse karo.",
+    "keywords": [
+      "compound",
+      "principal",
+      "time"
+    ]
+  },
+  {
+    "id": "q118",
+    "cat": "repeat",
+    "domain": "office",
+    "source": "repeat20",
+    "repeat_of": "q085",
+    "q": "Cash flow aur profit mein difference explain karo.",
+    "keywords": [
+      "cash flow",
+      "profit",
+      "receivable"
+    ]
+  },
+  {
+    "id": "q119",
+    "cat": "repeat",
+    "domain": "coding",
+    "source": "repeat20",
+    "repeat_of": "q091",
+    "q": "Database transactions consistency kaise rakhte hain, isolation explain karo.",
+    "keywords": [
+      "transaction",
+      "atomic",
+      "isolation"
+    ]
+  },
+  {
+    "id": "q120",
+    "cat": "repeat",
+    "domain": "coding",
+    "source": "repeat20",
+    "repeat_of": "q100",
+    "q": "Background job system retries ke saath design karo, idempotency explain karo.",
+    "keywords": [
+      "queue",
+      "retry",
+      "idempot"
+    ]
+  }
+]
