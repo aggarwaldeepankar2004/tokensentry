@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TokenSentry Dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}
+h1{margin:0 0 4px}.sub{color:#93a0c4;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#151c36;border:1px solid #26315c;border-radius:12px;padding:16px}
+.card .v{font-size:28px;font-weight:700}.card .k{color:#93a0c4;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #26315c}
+.bar{height:14px;background:#26315c;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80}
+input,button{padding:10px;border-radius:8px;border:1px solid #26315c;background:#151c36;color:#e8ecf8}
+button{background:#3b5bdb;cursor:pointer}#answer{white-space:pre-wrap;margin-top:12px}
+.note{color:#93a0c4;font-size:13px}
+</style></head><body>
+<h1>TokenSentry</h1><div class="sub">LLM cost &amp; latency dashboard — free-tier traffic; costs are list-price estimates (actual free-tier spend $0)</div>
+<div class="grid" id="cards"></div>
+<div class="card" style="margin-top:14px"><h3>By provider / cache</h3><div id="by"></div></div>
+<div class="card" style="margin-top:14px"><h3>Latest 50-question eval (with vs without TokenSentry)</h3><div id="eval" class="note">Loading…</div></div>
+<div class="card" style="margin-top:14px"><h3>Try it</h3>
+<input id="q" style="width:70%" placeholder="Ask something…"> <button onclick="ask()">Ask</button>
+<div id="answer"></div></div>
+<div class="card" style="margin-top:14px"><h3>Recent requests</h3><div id="logs"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+async function load(){
+ const s=await(await fetch('/api/stats')).json();
+ $('cards').innerHTML=[['Requests',s.totalRequests],['Cache hit rate',(s.cacheHitRate*100).toFixed(1)+'%'],
+  ['Tokens saved',s.totalTokensSaved],['Est. cost','$'+s.totalCostUsd],['Avg latency',s.avgLatencyMs+' ms'],
+  ['Daily budget','$'+s.budgetUsd]].map(([k,v])=>`<div class="card"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
+ const max=Math.max(1,...Object.values(s.byProvider).map(x=>x.requests));
+ $('by').innerHTML='<table><tr><th>Path</th><th>Requests</th><th></th><th>Tokens in/out</th><th>Est. cost</th><th>Avg latency</th><th>Tokens saved</th></tr>'+
+  Object.entries(s.byProvider).map(([k,x])=>`<tr><td>${k}</td><td>${x.requests}</td><td style="width:25%"><div class="bar"><i style="width:${x.requests/max*100}%"></i></div></td><td>${x.tokensIn}/${x.tokensOut}</td><td>$${x.costUsd.toFixed(6)}</td><td>${x.avgLatencyMs} ms</td><td>${x.tokensSaved}</td></tr>`).join('')+'</table>';
+ const ev=await fetch('/api/eval/latest');
+ $('eval').innerHTML=ev.ok?(()=>{const r=0;return ''})():'No eval run yet — run <code>npm run eval</code>.';
+ if(ev.ok){const e=await ev.json();const m=e.metrics;
+  $('eval').innerHTML=`<table><tr><th></th><th>Baseline (Gemini only)</th><th>With TokenSentry</th></tr>
+  <tr><td>Tokens (in+out)</td><td>${m.baseline.tokens}</td><td>${m.with.tokens}</td></tr>
+  <tr><td>Est. cost</td><td>$${m.baseline.costUsd}</td><td>$${m.with.costUsd}</td></tr>
+  <tr><td>Avg latency</td><td>${m.baseline.avgLatencyMs} ms</td><td>${m.with.avgLatencyMs} ms</td></tr>
+  <tr><td>Quality (keyword rubric)</td><td>${m.baseline.quality}</td><td>${m.with.quality}</td></tr></table>
+  <p>Token saving ${m.tokenSavingPct}% · Cost saving ${m.costSavingPct}% · Cache hits ${m.with.cacheHits}/${e.questionsTotal} · ${e.date}</p>`;}
+ const logs=await(await fetch('/api/logs')).json();
+ $('logs').innerHTML='<table><tr><th>Prompt</th><th>Path</th><th>Tokens</th><th>Cost</th><th>Latency</th><th>Why</th></tr>'+
+  logs.slice(0,20).map(l=>`<tr><td>${l.prompt}</td><td>${l.cacheHit?'cache hit':l.provider}</td><td>${l.tokensIn}/${l.tokensOut}</td><td>$${l.costUsd}</td><td>${l.latencyMs} ms</td><td>${l.routeReason}</td></tr>`).join('')+'</table>';
+}
+async function ask(){const q=$('q').value;if(!q)return;$('answer').textContent='…';
+ const r=await(await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q})})).json();
+ $('answer').textContent=r.answer+`\n\n[${r.cacheHit?'cache hit':r.provider} · ${r.tokensIn}+${r.tokensOut} tokens · $${r.costUsd} · ${r.latencyMs} ms · saved ${r.tokensSaved}]`;load();}
+load();
+</script></body></html>
