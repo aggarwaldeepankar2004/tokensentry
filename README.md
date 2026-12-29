@@ -40,7 +40,18 @@ the free tiers is $0.
 | `GET /api/stats` | totals + per-provider/cache breakdown |
 | `GET /api/logs` | recent requests |
 | `GET /api/eval/latest` | latest 50-question eval |
-| `PUT /api/budget` `{budgetUsd}` | daily budget |
+| `PUT /api/budget` `{budgetUsd}` | daily budget (owner key) |
+| `GET /health` | health check for hosting platforms |
+
+## Deploy (Render)
+
+Web Service from this repo: build `npm install`, start `npm start`, health
+check path `/health`. Set env vars on the host (never in GitHub):
+`GEMINI_API_KEY`, `GROQ_API_KEY`, `MONGODB_URI`, and a long random
+`TOKENSENTRY_API_KEY`. The public demo is rate-limited
+(`DEMO_ASKS_PER_IP_PER_HOUR`, `DEMO_ASKS_PER_DAY`) so visitors cannot burn
+the owner's free-tier quota; `/api/logs` and budget changes require the
+owner key via the `x-api-key` header. Free-tier hosts may cold-start.
 
 ## Eval
 
