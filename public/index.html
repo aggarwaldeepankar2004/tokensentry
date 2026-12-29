@@ -17,9 +17,10 @@ button{background:#3b5bdb;cursor:pointer}#answer{white-space:pre-wrap;margin-top
 <h1>TokenSentry</h1><div class="sub">LLM cost &amp; latency dashboard — free-tier traffic; costs are list-price estimates (actual free-tier spend $0)</div>
 <div class="grid" id="cards"></div>
 <div class="card" style="margin-top:14px"><h3>By provider / cache</h3><div id="by"></div></div>
-<div class="card" style="margin-top:14px"><h3>Latest 50-question eval (with vs without TokenSentry)</h3><div id="eval" class="note">Loading…</div></div>
+<div class="card" style="margin-top:14px"><h3>Latest eval (with vs without TokenSentry)</h3><div id="eval" class="note">Loading…</div></div>
 <div class="card" style="margin-top:14px"><h3>Try it</h3>
-<input id="q" style="width:70%" placeholder="Ask something…"> <button onclick="ask()">Ask</button>
+<input id="q" style="width:55%" placeholder="Ask something…"> <input id="key" style="width:22%" type="password" placeholder="API key (optional)"> <button onclick="ask()">Ask</button>
+<div class="note">Public demo is rate-limited to protect free-tier quota. Owner API key removes the limit and unlocks recent-request logs.</div>
 <div id="answer"></div></div>
 <div class="card" style="margin-top:14px"><h3>Recent requests</h3><div id="logs"></div></div>
 <script>
@@ -41,12 +42,19 @@ async function load(){
   <tr><td>Avg latency</td><td>${m.baseline.avgLatencyMs} ms</td><td>${m.with.avgLatencyMs} ms</td></tr>
   <tr><td>Quality (keyword rubric)</td><td>${m.baseline.quality}</td><td>${m.with.quality}</td></tr></table>
   <p>Token saving ${m.tokenSavingPct}% · Cost saving ${m.costSavingPct}% · Cache hits ${m.with.cacheHits}/${e.questionsTotal} · ${e.date}</p>`;}
- const logs=await(await fetch('/api/logs')).json();
+ const key=sessionStorage.getItem('tskey')||'';
+ const logsRes=await fetch('/api/logs',{headers:key?{'x-api-key':key}:{}});
+ if(!logsRes.ok){$('logs').innerHTML='<span class="note">Logs are private on the public demo. Enter the owner API key above and ask a question to unlock.</span>';return;}
+ const logs=await logsRes.json();
  $('logs').innerHTML='<table><tr><th>Prompt</th><th>Path</th><th>Tokens</th><th>Cost</th><th>Latency</th><th>Why</th></tr>'+
   logs.slice(0,20).map(l=>`<tr><td>${l.prompt}</td><td>${l.cacheHit?'cache hit':l.provider}</td><td>${l.tokensIn}/${l.tokensOut}</td><td>$${l.costUsd}</td><td>${l.latencyMs} ms</td><td>${l.routeReason}</td></tr>`).join('')+'</table>';
 }
 async function ask(){const q=$('q').value;if(!q)return;$('answer').textContent='…';
- const r=await(await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q})})).json();
+ const key=$('key').value.trim(); if(key)sessionStorage.setItem('tskey',key);
+ const headers={'Content-Type':'application/json'}; if(key)headers['x-api-key']=key;
+ const res=await fetch('/api/ask',{method:'POST',headers,body:JSON.stringify({prompt:q})});
+ const r=await res.json();
+ if(!res.ok){$('answer').textContent=r.error||'Request failed';return;}
  $('answer').textContent=r.answer+`\n\n[${r.cacheHit?'cache hit':r.provider} · ${r.tokensIn}+${r.tokensOut} tokens · $${r.costUsd} · ${r.latencyMs} ms · saved ${r.tokensSaved}]`;load();}
 load();
 </script></body></html>
